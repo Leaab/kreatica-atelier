@@ -38,3 +38,4 @@ next-env.d.ts
 
 # original source assets (kept out of the repo, already copied into public/images)
 /*.png
+.env*
