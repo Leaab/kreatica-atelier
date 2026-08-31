@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-fraunces: "Fraunces", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-cream text-ink antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Thin, elegant scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.15);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 17, 17, 0.28);
+}
+
+@layer components {
+  .container-kreatica {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-charcoal hover:shadow-soft focus-visible:ring-ink;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-white hover:brightness-105 hover:shadow-soft focus-visible:ring-gold;
+  }
+
+  .btn-outline {
+    @apply btn border border-ink/15 bg-white/70 text-ink backdrop-blur hover:border-ink/40 hover:bg-white focus-visible:ring-ink;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-[#25D366] text-white hover:brightness-105 hover:shadow-soft focus-visible:ring-[#25D366];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/70 px-3 py-1.5 text-xs font-medium text-charcoal backdrop-blur;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full bg-beige/70 px-2.5 py-1 text-[11px] font-medium text-charcoal;
+  }
+
+  .section-eyebrow {
+    @apply mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold;
+  }
+
+  .heading-display {
+    @apply font-display font-semibold leading-[1.05] tracking-tight;
+  }
+
+  .brand-underline {
+    background: linear-gradient(
+      90deg,
+      #c9b6ff,
+      #4f7cff,
+      #f5c7d5,
+      #9cAF88,
+      #c9a24a,
+      #f5c7d5
+    );
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
